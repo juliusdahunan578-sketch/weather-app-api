@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto & Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>🌍 Crypto & Weather Dashboard</h1>
+      <p class="subtitle">Live data from Open-Meteo + CoinGecko</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Controls -->
+    <section class="controls">
+      <div class="control-group">
+        <label for="city-select">City for weather</label>
+        <select id="city-select">
+          <option value="51.5074,-0.1278">London</option>
+          <option value="40.7128,-74.0060">New York</option>
+          <option value="35.6762,139.6503">Tokyo</option>
+          <option value="48.8566,2.3522">Paris</option>
+          <option value="1.3521,103.8198">Singapore</option>
+          <option value="-33.8688,151.2093">Sydney</option>
+          <option value="19.0760,72.8777">Mumbai</option>
+          <option value="55.7558,37.6173">Moscow</option>
+        </select>
+      </div>
+      <button id="refresh-btn" class="btn">Refresh Data</button>
+    </section>
+
+    <!-- Status -->
+    <div id="status" class="status">Loading data…</div>
+
+    <!-- Stats cards -->
+    <section class="stats" id="stats">
+      <div class="stat-card">
+        <span class="stat-label">Current Temp</span>
+        <span class="stat-value" id="current-temp">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Humidity</span>
+        <span class="stat-value" id="current-humidity">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Bitcoin</span>
+        <span class="stat-value" id="btc-price">—</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">BTC 24h</span>
+        <span class="stat-value" id="btc-change">—</span>
+      </div>
+    </section>
+
+    <!-- Charts grid -->
+    <section class="charts">
+      <!-- Chart 1: Temperature forecast -->
+      <div class="chart-card">
+        <h2>7-Day Temperature Forecast</h2>
+        <p class="chart-desc">Daily max & min temperatures (°C) from Open-Meteo</p>
+        <div class="chart-wrapper">
+          <canvas id="tempChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 2: Top cryptos by market cap -->
+      <div class="chart-card">
+        <h2>Top 6 Cryptocurrencies by Market Cap</h2>
+        <p class="chart-desc">Current market capitalization (USD) from CoinGecko</p>
+        <div class="chart-wrapper">
+          <canvas id="cryptoChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Chart 3: Bitcoin price history -->
+      <div class="chart-card full-width">
+        <h2>Bitcoin Price – Last 14 Days</h2>
+        <p class="chart-desc">Daily closing price (USD) from CoinGecko</p>
+        <div class="chart-wrapper">
+          <canvas id="btcChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Data sources: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> &amp; <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a></p>
+      <p>Built for Lab 1 · Two-API Dashboard</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
